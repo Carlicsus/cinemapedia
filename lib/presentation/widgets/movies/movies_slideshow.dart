@@ -1,15 +1,13 @@
 import 'package:card_swiper/card_swiper.dart';
-import 'package:cinemapedia_220526/domain/entities/movie.dart';
 import 'package:flutter/material.dart';
+import 'package:cinemapedia_220526/domain/entities/movie.dart';
 
-
-class MovieSlideshow extends StatelessWidget {
+class MoviesSlideshow extends StatelessWidget {
   final List<Movie> movies;
-  const MovieSlideshow({super.key, required this.movies});
+  const MoviesSlideshow({super.key, required this.movies});
 
   @override
   Widget build(BuildContext context) {
-
     final colors = Theme.of(context).colorScheme;
     return SizedBox(
       height: 210,
@@ -22,41 +20,37 @@ class MovieSlideshow extends StatelessWidget {
           margin: const EdgeInsets.only(top: 0),
           builder: DotSwiperPaginationBuilder(
             activeColor: colors.primary,
-            color: colors.secondary
+            color: colors.secondary,
           )
         ),
         itemCount: movies.length,
-        itemBuilder: (context, index) => _Slide(movie:movies[index]),
-      )
+        itemBuilder: (context, index) => _Slide(movie: movies[index],),
+      ),
     );
   }
 }
 
-class _Slide extends StatelessWidget{
+class _Slide extends StatelessWidget {
   final Movie movie;
   const _Slide({required this.movie});
-
   @override
-  Widget build(BuildContext context){
-
-    final decoration = BoxDecoration(
+  Widget build(BuildContext context) {
+    
+    final Decoration = BoxDecoration(
       borderRadius: BorderRadius.circular(20),
       boxShadow: const[
-        BoxShadow(
-          color: Colors.black45,
-          blurRadius: 10,
-          offset: Offset(0, 10)
-        )
-      ]
+        BoxShadow( 
+          color: Colors.black,
+          blurRadius: 19,
+          offset: Offset(0,5))],
     );
-
     return Padding(padding: const EdgeInsets.only(bottom: 30),
     child: DecoratedBox( 
-      decoration: decoration,
-      child:ClipRRect(
+      decoration: Decoration,
+      child:  ClipRRect(
         borderRadius: BorderRadius.circular(20),
         child: Image.network(movie.backdropPath),
-      )
-    ));
+      )),
+    );
   }
 }

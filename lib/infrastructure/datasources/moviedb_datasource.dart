@@ -1,3 +1,4 @@
+import 'package:cinemapedia_220526/infrastructure/models/moviedb/movie_details.dart';
 import 'package:dio/dio.dart';
 
 import 'package:cinemapedia_220526/config/constants/environment.dart';
@@ -24,7 +25,7 @@ class MoviedbDatasource extends MoviesDatasource {
     
     final response = await dio.get('/movie/now_playing',
       queryParameters: {
-        'page':page
+        'page': page
       }
     );
     final movieDBResponse = MovieDbResponse.fromJson(response.data);
@@ -36,73 +37,36 @@ class MoviedbDatasource extends MoviesDatasource {
     ).toList();
 
     return movies;
-  }
-
-  @override 
-  Future<List<Movie>> getPopular({int page= 1}) async {
-    final response = await dio.get('/movie/popular',
-      queryParameters: {
-        'page':page
-      }
-    );
-    final movieDBResponse = MovieDbResponse.fromJson(response.data);
-    
-    final List<Movie> movies = movieDBResponse.results
-    .where((moviedb) => moviedb.posterPath != 'no-poster' )
-    .map(
-      (moviedb) => MovieMapper.movieDBToEntity(moviedb)
-    ).toList();
-
-    return movies;
-
-  }
-
-  @override 
-  Future<List<Movie>> getUpComing({int page= 1}) async {
-    final response = await dio.get('/movie/upcoming',
-      queryParameters: {
-        'page':page
-      }
-    );
-    final movieDBResponse = MovieDbResponse.fromJson(response.data);
-    
-    final List<Movie> movies = movieDBResponse.results
-    .where((moviedb) => moviedb.posterPath != 'no-poster' )
-    .map(
-      (moviedb) => MovieMapper.movieDBToEntity(moviedb)
-    ).toList();
-
-    return movies;
-
-  }
-
-  @override 
-  Future<List<Movie>> getTopRated({int page= 1}) async {
-    final response = await dio.get('/movie/top_rated',
-      queryParameters: {
-        'page':page
-      }
-    );
-    final movieDBResponse = MovieDbResponse.fromJson(response.data);
-    
-    final List<Movie> movies = movieDBResponse.results
-    .where((moviedb) => moviedb.posterPath != 'no-poster' )
-    .map(
-      (moviedb) => MovieMapper.movieDBToEntity(moviedb)
-    ).toList();
-
-    return movies;
-
   }
 
   @override
-  Future<List<Movie>> getMexicanMovies({int page = 1}) async {
-    final response = await dio.get('/discover/movie', queryParameters: {
-      'page': page,
-      'with_origin_country': 'MX',
-      'sort_by': 'popularity.desc', // ordena por popularidad
-    });
+  Future<List<Movie>> getPopular({int page = 1}) async {
+    final response = await dio.get('/movie/popular',
+      queryParameters: {
+        'page': page
+      }
+    );
+    final movieDBResponse = MovieDbResponse.fromJson(response.data);
 
+    final List<Movie> movies = movieDBResponse.results
+    .where((moviedb) => moviedb.posterPath != 'no-poster' )
+    .map(
+      (moviedb) => MovieMapper.movieDBToEntity(moviedb)
+    ).toList();
+
+    return movies;
+  }
+
+  @override
+  Future<List<Movie>> getMexicans({int page = 1}) async {
+    final response = await dio.get(
+      '/discover/movie',
+      queryParameters: {
+        'page': page,
+        'with_original_language': 'es',
+        'with_origin_country': 'MX',
+      },
+    );
     final movieDBResponse = MovieDbResponse.fromJson(response.data);
 
     final List<Movie> movies = movieDBResponse.results
@@ -112,6 +76,53 @@ class MoviedbDatasource extends MoviesDatasource {
 
     return movies;
   }
+
+  @override
+  Future<List<Movie>> getUpcoming({int page = 1}) async {
+    final response = await dio.get('/movie/upcoming',
+      queryParameters: {
+        'page': page
+      }
+    );
+    final movieDBResponse = MovieDbResponse.fromJson(response.data);
+
+    final List<Movie> movies = movieDBResponse.results
+    .where((moviedb) => moviedb.posterPath != 'no-poster' )
+    .map(
+      (moviedb) => MovieMapper.movieDBToEntity(moviedb)
+    ).toList();
+
+    return movies;
+  }
+
+  @override
+  Future<List<Movie>> getTopRated({int page = 1}) async {
+    final response = await dio.get('/movie/top_rated',
+      queryParameters: {
+        'page': page
+      }
+    );
+    final movieDBResponse = MovieDbResponse.fromJson(response.data);
+
+    final List<Movie> movies = movieDBResponse.results
+    .where((moviedb) => moviedb.posterPath != 'no-poster' )
+    .map(
+      (moviedb) => MovieMapper.movieDBToEntity(moviedb)
+    ).toList();
+
+    return movies;
+  }
+
+  @override
+  Future<Movie> getMovieById(String id) async {
+    final response = await dio.get('movie/$id');
+    
+    if(response.statusCode != 200) throw Exception('Movie with id: $id not found');
+
+    final movieDB = MovieDetails.fromJson(response.data);
+    return movieDB;
+  }
+
 
 
 }

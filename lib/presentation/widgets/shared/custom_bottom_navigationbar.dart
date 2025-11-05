@@ -5,20 +5,25 @@ class CustomBottomNavigationbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BottomNavigationBar(
-      items:[
-        BottomNavigationBarItem(
-          icon: Icon(Icons.home_max),
-          label: 'Inicio'),
-           BottomNavigationBarItem(
-          icon: Icon(Icons.label_outline),
-          label: 'Categorias'),
-           BottomNavigationBarItem(
-          icon: Icon(Icons.favorite_outline),
-          label: 'Favoritas'),
-          
+    final colors = Theme.of(context).colorScheme;
 
-      ]
+    return BottomNavigationBar(
+      selectedItemColor: colors.primary,
+      unselectedItemColor: colors.secondary,
+      items: const [
+        BottomNavigationBarItem(
+          icon: Icon(Icons.home_outlined),
+          label: 'Inicio'
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.label_outline),
+          label: 'Categorías'
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.star_outline),
+          label: 'Favoritos'
+        ),
+      ],
     );
   }
 }

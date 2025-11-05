@@ -20,8 +20,8 @@ class MovieRepositoryImpl extends MoviesRepository {
   }
 
   @override
-  Future<List<Movie>> getUpComing({int page = 1}) {
-    return datasource.getUpComing(page: page);
+  Future<List<Movie>> getMexicans({int page = 1}) {
+    return datasource.getMexicans(page: page);
   }
 
   @override
@@ -30,9 +30,9 @@ class MovieRepositoryImpl extends MoviesRepository {
   }
 
   @override
-  Future<List<Movie>> getMexicanMovies({int page = 1}) {
-    return datasource.getMexicanMovies(page: page);
+  Future<List<Movie>> getUpcoming({int page = 1}) {
+    return datasource.getUpcoming(page: page);
   }
 
-
+  
 }

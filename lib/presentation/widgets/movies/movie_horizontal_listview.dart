@@ -1,19 +1,21 @@
+//import 'package:animate_do/animate_do.dart';
 import 'package:animate_do/animate_do.dart';
-import 'package:cinemapedia_220526/domain/entities/movie.dart';
 import 'package:flutter/material.dart';
+import 'package:cinemapedia_220526/domain/entities/movie.dart';
 import 'package:cinemapedia_220526/config/helpers/human_formats.dart';
+import 'package:go_router/go_router.dart';
 
 class MovieHorizontalListview extends StatefulWidget {
   final List<Movie> movies;
   final String? title;
-  final String? subTitle;
+  final String? subtitle;
   final VoidCallback? loadNextPage;
 
   const MovieHorizontalListview({
     super.key,
     required this.movies,
     this.title,
-    this.subTitle,
+    this.subtitle,
     this.loadNextPage,
   });
 
@@ -31,12 +33,10 @@ class _MovieHorizontalListviewState extends State<MovieHorizontalListview> {
     scrollController.addListener(() {
       if (widget.loadNextPage == null) return;
 
-      if (scrollController.position.pixels + 200 >=
-          scrollController.position.maxScrollExtent) {
-        //print("Load next movies");
-
-        widget.loadNextPage!();
-      }
+      if ((scrollController.position.pixels + 200) >=
+          scrollController.position.maxScrollExtent) {}
+//      print('cargando siguiente movie');
+      widget.loadNextPage!();
     });
   }
 
@@ -49,12 +49,11 @@ class _MovieHorizontalListviewState extends State<MovieHorizontalListview> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 370,
+      height: 360,
       child: Column(
         children: [
-          if (widget.title != null || widget.subTitle != null)
-            _CurrDate(place: widget.title, formatedDate: widget.subTitle),
-
+          if (widget.title != null || widget.subtitle != null)
+            _CurrDate(place: widget.title, formattedDate: widget.subtitle),
           Expanded(
             child: ListView.builder(
               controller: scrollController,
@@ -75,7 +74,6 @@ class _MovieHorizontalListviewState extends State<MovieHorizontalListview> {
 class _Slide extends StatelessWidget {
   final Movie movie;
   const _Slide({required this.movie});
-
   @override
   Widget build(BuildContext context) {
     final textStyles = Theme.of(context).textTheme;
@@ -86,9 +84,8 @@ class _Slide extends StatelessWidget {
         children: [
           SizedBox(
             width: 150,
-            height: 220,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(10),
               child: Image.network(
                 movie.posterPath,
                 fit: BoxFit.cover,
@@ -102,7 +99,12 @@ class _Slide extends StatelessWidget {
                       ),
                     );
                   }
-                  return FadeIn(child: child);
+                  return GestureDetector(
+                    child: FadeIn(
+                      child: child
+                    ),
+                    onTap: () => context.push('/movie/${movie.id}',
+                    ));
                 },
               ),
             ),
@@ -116,12 +118,11 @@ class _Slide extends StatelessWidget {
             width: 150,
             child: Row(
               children: [
-                Icon(Icons.star_half_outlined, color: Colors.yellow.shade800),
-                const SizedBox(width: 3),
+                Icon(Icons.star_half_outlined, color: Colors.amber.shade800),
                 Text(
                   '${movie.voteAverage}',
                   style: textStyles.bodyMedium?.copyWith(
-                    color: Colors.yellow.shade800,
+                    color: Colors.amber.shade800,
                   ),
                 ),
                 const Spacer(),
@@ -140,14 +141,13 @@ class _Slide extends StatelessWidget {
 
 class _CurrDate extends StatelessWidget {
   final String? place;
-  final String? formatedDate;
+  final String? formattedDate;
 
-  const _CurrDate({this.place, this.formatedDate});
+  const _CurrDate({this.place, this.formattedDate});
 
   @override
   Widget build(BuildContext context) {
     final placeStyle = Theme.of(context).textTheme.titleLarge;
-
     return Container(
       padding: const EdgeInsets.only(top: 10),
       margin: const EdgeInsets.symmetric(horizontal: 10),
@@ -155,8 +155,8 @@ class _CurrDate extends StatelessWidget {
         children: [
           if (place != null) Text(place!, style: placeStyle),
           Spacer(),
-          if (formatedDate != null)
-            FilledButton.tonal(onPressed: () {}, child: Text(formatedDate!)),
+          if (formattedDate != null)
+            FilledButton.tonal(onPressed: () {}, child: Text(formattedDate!)),
         ],
       ),
     );

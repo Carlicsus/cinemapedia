@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class CustomAppbar extends StatelessWidget {
-  const CustomAppbar({super.key});
+class CustomAppBar extends StatelessWidget {
+  const CustomAppBar({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -10,7 +10,6 @@ class CustomAppbar extends StatelessWidget {
 
     return SafeArea(
       bottom: false,
-
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 15),
         child: SizedBox(
@@ -19,9 +18,9 @@ class CustomAppbar extends StatelessWidget {
             children: [
               Icon(Icons.movie_outlined, color: colors.primary),
               const SizedBox(width: 5),
-              Text('Cinemepedia-220526', style: titleStyle),
+              Text('Cinemapedia-2220217', style: titleStyle),
               const Spacer(),
-              IconButton(onPressed: () {}, icon: const Icon(Icons.search)),
+              IconButton(onPressed: () {}, icon: Icon(Icons.search_outlined)),
             ],
           ),
         ),
